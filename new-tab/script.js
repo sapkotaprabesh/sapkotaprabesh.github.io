@@ -116,6 +116,12 @@ function main() {
     // --- BOOKMARKS --- //
 
     bookmarkContainer = document.querySelector("#bookmarkContainer");
+
+    aB0 = document.querySelector("#aB0");
+imgB0 = document.querySelector("#imgB0");
+aB0Setting = document.querySelector("#aB0Setting");
+imgB0Setting = document.querySelector("#imgB0Setting");
+    
     aB1 = document.querySelector("#aB1");
     imgB1 = document.querySelector("#imgB1");
     aB1Setting = document.querySelector("#aB1Setting");
@@ -137,6 +143,10 @@ function main() {
     imgB4Setting = document.querySelector("#imgB4Setting");
 
     // load user prefs
+    if (localStorage.getItem("aB0") != null) {
+    aB0.href = aB0Setting.value = localStorage.getItem("aB0");
+    }
+    
     if (localStorage.getItem("aB1") != null) {
         aB1.href = aB1Setting.value = localStorage.getItem("aB1");
     }
@@ -148,6 +158,9 @@ function main() {
     }
     if (localStorage.getItem("aB4") != null) {
         aB4.href = aB4Setting.value = localStorage.getItem("aB4");
+    }
+    if (localStorage.getItem("imgB0") != null) {
+    imgB0.src = imgB0Setting.value = localStorage.getItem("imgB0");
     }
     if (localStorage.getItem("imgB1") != null) {
         imgB1.src = imgB1Setting.value = localStorage.getItem("imgB1");
@@ -163,6 +176,12 @@ function main() {
     }
 
     // make settings work
+    aB0Setting.oninput = function() {
+    newValue = aB0Setting.value;
+    aB0.href = newValue;
+    localStorage.setItem("aB0", newValue);        
+    }
+    
     aB1Setting.oninput = function() {
         newValue = aB1Setting.value;
         aB1.href = newValue;
@@ -183,6 +202,12 @@ function main() {
         aB4.href = newValue;
         localStorage.setItem("aB4", newValue);        
     }
+    imgB0Setting.oninput = function() {
+    newValue = imgB0Setting.value;
+    imgB0.src = newValue;
+    localStorage.setItem("imgB0", newValue);
+    }
+    
     imgB1Setting.oninput = function() {
         newValue = imgB1Setting.value;
         imgB1.src = newValue;
