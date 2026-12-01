@@ -1,3 +1,13 @@
+var custom_keywords = {
+    'l': 'https://www.linkedin.com',
+    'i': 'https://www.instagram.com',
+    't': 'https://web.telegram.org',
+    'f': 'https://www.facebook.com',
+    'd': 'https://discord.com/app',
+    'g': 'https://mail.google.com/mail/u/0/',
+    'y': 'https://www.youtube.com/'
+};
+
 function displayClock() {
     const clockContainer = document.querySelector("#clockContainer");
     let date = new Date();
@@ -229,6 +239,38 @@ imgB0Setting = document.querySelector("#imgB0Setting");
         localStorage.setItem("imgB4", newValue);
     }
 
+    // --- SHORTCUTS --- //
+
+shortcutSettingsContainer = document.querySelector("#shortcutSettingsContainer");
+
+function loadShortcuts() {
+    custom_keywords = {};
+    for (let i = 0; i < 7; i++) {
+        let keySetting = document.querySelector("#keyS" + i + "Setting");
+        let urlSetting = document.querySelector("#urlS" + i + "Setting");
+
+        if (localStorage.getItem("keyS" + i) != null) {
+            keySetting.value = localStorage.getItem("keyS" + i);
+        }
+        if (localStorage.getItem("urlS" + i) != null) {
+            urlSetting.value = localStorage.getItem("urlS" + i);
+        }
+
+        if (keySetting.value) {
+            custom_keywords[keySetting.value] = urlSetting.value;
+        }
+
+        keySetting.oninput = function() {
+            localStorage.setItem("keyS" + i, keySetting.value);
+            loadShortcuts();
+        }
+        urlSetting.oninput = function() {
+            localStorage.setItem("urlS" + i, urlSetting.value);
+            loadShortcuts();
+        }
+    }
+}
+loadShortcuts();
     // --- GENERAL --- //
     
     body = document.querySelector("body");
@@ -284,26 +326,37 @@ imgB0Setting = document.querySelector("#imgB0Setting");
         headingSettingsContainer.style.display = 'grid';
         clockSettingsContainer.style.display = 'none';
         bookmarkSettingsContainer.style.display = 'none';
+        shortcutSettingsContainer.style.display = 'none';
         generalSettingsContainer.style.display = 'none';
     }
     document.querySelector("#clockSettingCategory").onclick = function() {
         headingSettingsContainer.style.display = 'none';
         clockSettingsContainer.style.display = 'grid';
         bookmarkSettingsContainer.style.display = 'none';
+        shortcutSettingsContainer.style.display = 'none';
         generalSettingsContainer.style.display = 'none';
     }
     document.querySelector("#bookmarkSettingCategory").onclick = function() {
         headingSettingsContainer.style.display = 'none';
         clockSettingsContainer.style.display = 'none';
         bookmarkSettingsContainer.style.display = 'grid';
+        shortcutSettingsContainer.style.display = 'none';
         generalSettingsContainer.style.display = 'none';
     }
     document.querySelector("#generalSettingCategory").onclick = function() {
         headingSettingsContainer.style.display = 'none';
         clockSettingsContainer.style.display = 'none';
         bookmarkSettingsContainer.style.display = 'none';
+        shortcutSettingsContainer.style.display = 'none';
         generalSettingsContainer.style.display = 'grid';
     }
+document.querySelector("#shortcutSettingCategory").onclick = function() {
+    headingSettingsContainer.style.display = 'none';
+    clockSettingsContainer.style.display = 'none';
+    bookmarkSettingsContainer.style.display = 'none';
+    shortcutSettingsContainer.style.display = 'grid';
+    generalSettingsContainer.style.display = 'none';
+}
 }
 
 // run main after window loads
