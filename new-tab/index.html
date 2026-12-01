@@ -342,6 +342,7 @@ ul.bars li:before {
                 <button class="button" id="headingSettingCategory">HEADING</button>
                 <button class="button" id="clockSettingCategory">CLOCK</button>
                 <button class="button" id="bookmarkSettingCategory">BOOKMARKS</button>
+				<button class="button" id="shortcutSettingCategory">SHORTCUTS</button>
                 <button class="button" id="generalSettingCategory">GENERAL</button>
             </div>
 
@@ -371,6 +372,20 @@ ul.bars li:before {
                 <div>b4 <input type="text" class="inputField" id="imgB4Setting" style="width: 40%;" value="assets/gmail.svg"> <input type="text" class="inputField" id="aB4Setting" style="width: 40%;" value="https://gmail.com"></div>
             </div>
 
+<div id="shortcutSettingsContainer" style="display: none;">
+    <div style="display: flex;">
+        <div style="width: 60%;text-align: center;">Key</div>
+        <div style="width: 60%;text-align: center;">Link</div>
+    </div>
+    <div>s0 <input type="text" class="inputField" id="keyS0Setting" style="width: 40%;" value="l"> <input type="text" class="inputField" id="urlS0Setting" style="width: 40%;" value="https://www.linkedin.com"></div>
+    <div>s1 <input type="text" class="inputField" id="keyS1Setting" style="width: 40%;" value="i"> <input type="text" class="inputField" id="urlS1Setting" style="width: 40%;" value="https://www.instagram.com"></div>
+    <div>s2 <input type="text" class="inputField" id="keyS2Setting" style="width: 40%;" value="t"> <input type="text" class="inputField" id="urlS2Setting" style="width: 40%;" value="https://web.telegram.org"></div>
+    <div>s3 <input type="text" class="inputField" id="keyS3Setting" style="width: 40%;" value="f"> <input type="text" class="inputField" id="urlS3Setting" style="width: 40%;" value="https://www.facebook.com"></div>
+    <div>s4 <input type="text" class="inputField" id="keyS4Setting" style="width: 40%;" value="d"> <input type="text" class="inputField" id="urlS4Setting" style="width: 40%;" value="https://discord.com/app"></div>
+    <div>s5 <input type="text" class="inputField" id="keyS5Setting" style="width: 40%;" value="g"> <input type="text" class="inputField" id="urlS5Setting" style="width: 40%;" value="https://mail.google.com/mail/u/0/"></div>
+    <div>s6 <input type="text" class="inputField" id="keyS6Setting" style="width: 40%;" value="y"> <input type="text" class="inputField" id="urlS6Setting" style="width: 40%;" value="https://www.youtube.com/"></div>
+</div>
+
             <div id="generalSettingsContainer" style="display: none;">
                 <div>Background <input type="text" class="inputField" id="generalBackgroundSetting" value="assets/moomkin.png"></div>
                 <div>Blur Intensity <input type="range" class="inputRange" id="generalBlurIntensitySetting" min="1" max="15" value="5"></div>
@@ -388,15 +403,6 @@ document.addEventListener('keydown', function (e) {
  <!-- } -->
     if (e.key === "Enter") {
 
-        var custom_keywords = {
-          'l' : 'https://www.linkedin.com',
-          'i' : 'https://www.instagram.com',
-          't' : 'https://web.telegram.org',
-          'f' : 'https://www.facebook.com',
-          'd' : 'https://discord.com/app',
-          'g' : 'https://mail.google.com/mail/u/0/',
-          'y' : 'https://www.youtube.com/'
-        };
 		var togo=0;
         var inpt=document.getElementById("ggl").value;
         if (inpt.length==1){
